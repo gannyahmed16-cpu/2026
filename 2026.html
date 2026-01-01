@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Year in Color 2026</title>
+<style>
+body{
+  font-family:'Tahoma',sans-serif;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px;
+}
+h1{
+  font-size:28px;
+  margin-bottom:20px;
+  color:#6b21a8;
+  font-weight:bold;
+}
+.container-main{
+  display:flex;
+  gap:20px;
+}
+/* الشبكة */
+.container-grid{
+  display:flex;
+  flex-direction:column;
+}
+.months{
+  display:grid;
+  grid-template-columns:repeat(12,30px);
+  margin-bottom:5px;
+  text-align:center;
+  font-size:12px;
+  font-weight:bold;
+  color:#333;
+}
+.days{
+  display:flex;
+  flex-direction:column;
+  margin-right:5px;
+}
+.day{
+  height:30px;
+  line-height:30px;
+  text-align:center;
+  font-size:12px;
+  color:#333;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(12,30px);
+  grid-template-rows:repeat(31,30px);
+  gap:2px;
+}
+.cell{
+  width:30px;
+  height:30px;
+  border:1px solid #ccc;
+  cursor:pointer;
+  transition:0.2s;
+  border-radius:4px;
+}
+
+/* لوحة الألوان */
+.color-panel{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.color-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.color-btn{
+  width:30px;
+  height:30px;
+  border-radius:4px;
+  cursor:pointer;
+  border:2px solid #fff;
+  transition:0.2s;
+}
+.color-btn.selected{
+  border:2px solid #000;
+}
+
+/* الألوان */
+.happy{background:#ffe600}
+.sad{background:#000}
+.anxious{background:#1e40ff}
+.normal{background:#7cc7ff}
+.amazing{background:#ff4fa3}
+.success{background:#3bb54a}
+.love{background:#e10600}
+.angry{background:#8b4513}
+.none{background:#ffffff}
+
+/* دفتر اليوميات */
+textarea{
+  width:100%;
+  height:150px;
+  font-size:14px;
+  padding:10px;
+  border-radius:5px;
+  border:1px solid #ccc;
+  margin-top:20px;
+  resize:vertical;
+}
+</style>
+</head>
+<body>
+
+<h1>A YEAR IN COLOR 2026</h1>
+
+<div class="container-main">
+  <!-- الشبكة -->
+  <div class="container-grid">
+    <div class="months">
+      <div>Jan</div><div>Feb</div><div>Mar</div><div>Apr</div><div>May</div><div>Jun</div>
+      <div>Jul</div><div>Aug</div><div>Sep</div><div>Oct</div><div>Nov</div><div>Dec</div>
+    </div>
+    <div style="display:flex;">
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div>
+        <div class="day">4</div><div class="day">5</div><div class="day">6</div>
+        <div class="day">7</div><div class="day">8</div><div class="day">9</div>
+        <div class="day">10</div><div class="day">11</div><div class="day">12</div>
+        <div class="day">13</div><div class="day">14</div><div class="day">15</div>
+        <div class="day">16</div><div class="day">17</div><div class="day">18</div>
+        <div class="day">19</div><div class="day">20</div><div class="day">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div>
+        <div class="day">25</div><div class="day">26</div><div class="day">27</div>
+        <div class="day">28</div><div class="day">29</div><div class="day">30</div>
+        <div class="day">31</div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <!-- لوحة الألوان العمودية -->
+  <div class="color-panel">
+    <div class="color-row"><div class="color-btn happy" title="Joy" onclick="setCurrent('happy')"></div><span>Joy</span></div>
+    <div class="color-row"><div class="color-btn sad" title="Sadness" onclick="setCurrent('sad')"></div><span>Sadness</span></div>
+    <div class="color-row"><div class="color-btn anxious" title="Anxiety" onclick="setCurrent('anxious')"></div><span>Anxiety</span></div>
+    <div class="color-row"><div class="color-btn normal" title="Calm" onclick="setCurrent('normal')"></div><span>Calm</span></div>
+    <div class="color-row"><div class="color-btn amazing" title="Love" onclick="setCurrent('amazing')"></div><span>Love</span></div>
+    <div class="color-row"><div class="color-btn success" title="Success" onclick="setCurrent('success')"></div><span>Success</span></div>
+    <div class="color-row"><div class="color-btn love" title="Passion" onclick="setCurrent('love')"></div><span>Passion</span></div>
+    <div class="color-row"><div class="color-btn angry" title="Anger" onclick="setCurrent('angry')"></div><span>Anger</span></div>
+    <div class="color-row"><div class="color-btn none" title="Empty" onclick="setCurrent('none')"></div><span>Empty</span></div>
+  </div>
+</div>
+
+<!-- دفتر يوميات -->
+<h2>دفتر يوميات</h2>
+<textarea id="diary" placeholder="اكتب يومياتك هنا..."></textarea>
+
+<script>
+let current='happy';
+function setCurrent(c){
+  current=c;
+  document.querySelectorAll('.color-btn').forEach(b=>b.classList.remove('selected'));
+  document.querySelector('.'+c).classList.add('selected');
+}
+
+// حفظ الألوان
+const grid=document.getElementById('grid');
+let saved=JSON.parse(localStorage.getItem('yearColors')) || [];
+
+for(let i=0;i<372;i++){
+  let d=document.createElement('div');
+  let savedClass=saved[i] || 'none';
+  d.className='cell '+savedClass;
+  d.title=savedClass==='none' ? 'Empty' : document.querySelector('.'+savedClass).title;
+
+  d.onclick=()=>{
+    d.className='cell '+current;
+    d.title=document.querySelector('.'+current).title;
+    saved[i]=current;
+    localStorage.setItem('yearColors', JSON.stringify(saved));
+  }
+
+  grid.appendChild(d);
+}
+
+// دفتر اليوميات
+const diary = document.getElementById('diary');
+diary.value = localStorage.getItem('diaryContent') || '';
+diary.addEventListener('input', () => {
+  localStorage.setItem('diaryContent', diary.value);
+});
+</script>
+
+</body>
+</html>
